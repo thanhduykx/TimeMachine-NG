@@ -1,0 +1,37 @@
+# .NET / Visual Studio / Rider build artifacts
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.trx
+*.coverage
+
+# Local dotnet CLI home & package cache
+.dotnet_home/
+
+# TimeMachine-NG runtime data, snapshots, keys, hives & temp files
+TimeMachineData/
+Arena/
+Snapshots/
+FreezeState/
+Keys/
+*.tmng
+*.hiv
+*.hiv.LOG*
+*.cer
+signing-identity.bin
+write-journal.jsonl
+freeze-manifest.json
+
+# OS / Editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp

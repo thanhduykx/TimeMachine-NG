@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TimeMachineNG</AssemblyName>
+    <RootNamespace>TimeMachineNG.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TimeMachineNG.Core\TimeMachineNG.Core.csproj" />
+  </ItemGroup>
+</Project>

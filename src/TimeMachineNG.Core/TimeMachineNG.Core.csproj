@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>TimeMachineNG.Core</RootNamespace>
+    <AssemblyName>TimeMachineNG.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

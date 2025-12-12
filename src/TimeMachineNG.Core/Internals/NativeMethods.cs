@@ -83,7 +83,7 @@ internal static class NativeMethods
         out uint isolationFlags,
         out uint timeout,
         uint bufferLength,
-        StringBuilder? description);
+        [Out] char[]? description);
 
     // ==================== advapi32.dll (Registry & TxR & AppKey Hives) ====================
 
@@ -168,7 +168,7 @@ internal static class NativeMethods
     public static extern int RegEnumKeyExW(
         SafeRegistryHandle hKey,
         uint dwIndex,
-        StringBuilder lpName,
+        [Out] char[] lpName,
         ref uint lpcchName,
         IntPtr lpReserved,
         IntPtr lpClass,
@@ -179,7 +179,7 @@ internal static class NativeMethods
     public static extern int RegEnumValueW(
         SafeRegistryHandle hKey,
         uint dwIndex,
-        StringBuilder lpValueName,
+        [Out] char[] lpValueName,
         ref uint lpcchValueName,
         IntPtr lpReserved,
         out uint lpType,

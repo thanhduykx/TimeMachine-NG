@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -349,15 +350,15 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     {
         var (info, _) = _labArena.ExportAndInspectLabHive();
         var sb = new StringBuilder();
-        sb.AppendLine($"File          : {info.FilePath} ({info.FileSizeBytes:N0} bytes)");
-        sb.AppendLine($"Magic Header  : \"{info.Magic}\" (Valid={info.IsValidMagic}) | Root Cell Sig: \"{info.RootCellSignature}\" at 0x{info.RootCellOffset:X}");
-        sb.AppendLine($"Sequence Nums : Primary={info.PrimarySequenceNumber}, Secondary={info.SecondarySequenceNumber} (CleanShutdown={info.IsCleanShutdown})");
-        sb.AppendLine($"NT Hive Ver   : {info.MajorVersion}.{info.MinorVersion} | EmbeddedName: {info.EmbeddedFileName}");
-        sb.AppendLine($"XOR-32 Cksum  : Stored=0x{info.StoredChecksum:X8} vs Calculated=0x{info.CalculatedChecksum:X8} -> Valid={info.IsChecksumValid}");
-        sb.AppendLine($"HBIN Chunks   : {info.Hbins.Count} block(s)");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"File          : {info.FilePath} ({info.FileSizeBytes:N0} bytes)");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"Magic Header  : \"{info.Magic}\" (Valid={info.IsValidMagic}) | Root Cell Sig: \"{info.RootCellSignature}\" at 0x{info.RootCellOffset:X}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"Sequence Nums : Primary={info.PrimarySequenceNumber}, Secondary={info.SecondarySequenceNumber} (CleanShutdown={info.IsCleanShutdown})");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"NT Hive Ver   : {info.MajorVersion}.{info.MinorVersion} | EmbeddedName: {info.EmbeddedFileName}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"XOR-32 Cksum  : Stored=0x{info.StoredChecksum:X8} vs Calculated=0x{info.CalculatedChecksum:X8} -> Valid={info.IsChecksumValid}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"HBIN Chunks   : {info.Hbins.Count} block(s)");
         foreach (var h in info.Hbins)
         {
-            sb.AppendLine($"  * Offset=0x{h.FileOffset:X}, Size={h.SizeBytes}B, ActiveCells={h.ActiveCellsCount}, FreeCells={h.FreeCellsCount}");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"  * Offset=0x{h.FileOffset:X}, Size={h.SizeBytes}B, ActiveCells={h.ActiveCellsCount}, FreeCells={h.FreeCellsCount}");
         }
         sb.AppendLine("\n--- First 512 Bytes (regf Base Block Hex Dump) ---");
         sb.AppendLine(info.First512BytesHexPreview);
@@ -409,14 +410,14 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         var privs = VssSnapshotBridge.InspectPrivilegesAndUwf();
         var vss = VssSnapshotBridge.ListShadowCopies();
         var sb = new StringBuilder();
-        sb.AppendLine($"Administrator  : {privs.IsElevatedAdministrator}");
-        sb.AppendLine($"SeBackupPriv   : {privs.SeBackupPrivilegeEnabled}");
-        sb.AppendLine($"SeRestorePriv  : {privs.SeRestorePrivilegeEnabled}");
-        sb.AppendLine($"UWF (uwfmgr)   : {(privs.UwfManagerAvailable ? privs.UwfManagerPath : "Không có trên bản Windows này")}");
-        sb.AppendLine($"VSS Status     : {vss.DiagnosticMessage}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"Administrator  : {privs.IsElevatedAdministrator}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"SeBackupPriv   : {privs.SeBackupPrivilegeEnabled}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"SeRestorePriv  : {privs.SeRestorePrivilegeEnabled}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"UWF (uwfmgr)   : {(privs.UwfManagerAvailable ? privs.UwfManagerPath : "Không có trên bản Windows này")}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"VSS Status     : {vss.DiagnosticMessage}");
         foreach (var s in vss.Shadows)
         {
-            sb.AppendLine($"  - {s.ShadowCopyId} | {s.ShadowCopyVolumeDevicePath} ({s.CreationTimeRaw})");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"  - {s.ShadowCopyId} | {s.ShadowCopyVolumeDevicePath} ({s.CreationTimeRaw})");
         }
         VssReportText = sb.ToString();
     }
@@ -437,7 +438,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
                     Path.GetFileName(file),
                     file,
                     hdr.Label,
-                    hdr.CreatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"),
+                    hdr.CreatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
                     hdr.MerkleRootSha256[..14] + "...",
                     $"{kb:N0} KB",
                     $"Reg={hdr.ItemCounts.GetValueOrDefault("Registry")}, Drv={hdr.ItemCounts.GetValueOrDefault("Drivers")}, Svc={hdr.ItemCounts.GetValueOrDefault("Services")}"));

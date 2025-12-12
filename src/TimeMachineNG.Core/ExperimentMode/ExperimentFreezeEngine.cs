@@ -31,6 +31,7 @@ public sealed record EphemeralWriteEvent(DateTime TimestampUtc, string Source, s
 /// </summary>
 public sealed class ExperimentFreezeEngine : IDisposable
 {
+    private static readonly JsonSerializerOptions IndentedJsonOptions = new() { WriteIndented = true };
     private readonly StoragePaths _paths;
     private readonly LabRegistryArena _labArena;
     private readonly SnapshotSigner _signer;
@@ -93,7 +94,7 @@ public sealed class ExperimentFreezeEngine : IDisposable
             BaselineSnapshotPath = _paths.FreezeBaselineFile
         };
 
-        File.WriteAllText(_paths.FreezeManifestFile, JsonSerializer.Serialize(manifest, new JsonSerializerOptions { WriteIndented = true }), Encoding.UTF8);
+        File.WriteAllText(_paths.FreezeManifestFile, JsonSerializer.Serialize(manifest, IndentedJsonOptions), Encoding.UTF8);
         File.WriteAllText(_paths.FreezeJournalFile, string.Empty, Encoding.UTF8);
 
         if (activeWriteLock)
@@ -219,7 +220,7 @@ public sealed class ExperimentFreezeEngine : IDisposable
 
         _regWatcherCts = new CancellationTokenSource();
         var token = _regWatcherCts.Token;
-        Task.Run(() => RunRegNotifyLoop(token, activeBlock), token);
+        Task.Run(() => RunRegNotifyLoop(activeBlock, token), token);
     }
 
     private void HandleFsEvent(string action, string fullPath, bool activeBlock)
@@ -243,7 +244,7 @@ public sealed class ExperimentFreezeEngine : IDisposable
         RecordJournalEvent(new EphemeralWriteEvent(DateTime.UtcNow, "NTFS-Watcher", action, fullPath, blocked));
     }
 
-    private void RunRegNotifyLoop(CancellationToken token, bool activeBlock)
+    private void RunRegNotifyLoop(bool activeBlock, CancellationToken token)
     {
         try
         {
@@ -359,7 +360,7 @@ public sealed class ExperimentFreezeEngine : IDisposable
             {
                 using (key)
                 {
-                    NativeMethods.RegDeleteValueW(key, "TimeMachineNG_FreezeRevert");
+                    _ = NativeMethods.RegDeleteValueW(key, "TimeMachineNG_FreezeRevert");
                 }
             }
         }

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Win32;
 using TimeMachineNG.Core.Internals;
 using TimeMachineNG.Core.Models;
@@ -41,12 +42,12 @@ public static class DriversCollector
 
                     var typeObj = sub.GetValue("Type");
                     if (typeObj is null) continue;
-                    int typeVal = Convert.ToInt32(typeObj);
+                    int typeVal = Convert.ToInt32(typeObj, CultureInfo.InvariantCulture);
 
                     // 1 = KernelDriver, 2 = FileSystemDriver, 8 = RecognizerDriver
                     if (typeVal is not (1 or 2 or 8)) continue;
 
-                    int startVal = sub.GetValue("Start") is { } s ? Convert.ToInt32(s) : 3;
+                    int startVal = sub.GetValue("Start") is { } s ? Convert.ToInt32(s, CultureInfo.InvariantCulture) : 3;
                     string displayName = sub.GetValue("DisplayName")?.ToString() ?? svcName;
                     string imagePath = sub.GetValue("ImagePath")?.ToString() ?? string.Empty;
                     string resolved = ResolveDriverPath(imagePath);

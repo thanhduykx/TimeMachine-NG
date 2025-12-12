@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
     <RestorePackagesPath>$(MSBuildThisFileDirectory).dotnet_home\packages</RestorePackagesPath>
     <Deterministic>true</Deterministic>
   </PropertyGroup>

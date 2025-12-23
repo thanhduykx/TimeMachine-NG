@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 using System.Diagnostics;
 using TimeMachineNG.Core.Collectors;
 using TimeMachineNG.Core.Crypto;

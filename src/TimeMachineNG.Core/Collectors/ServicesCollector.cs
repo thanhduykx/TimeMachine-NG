@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Win32;
 using TimeMachineNG.Core.Internals;
 using TimeMachineNG.Core.Models;
@@ -41,13 +42,13 @@ public static class ServicesCollector
 
                     var typeObj = sub.GetValue("Type");
                     if (typeObj is null) continue;
-                    int typeVal = Convert.ToInt32(typeObj);
+                    int typeVal = Convert.ToInt32(typeObj, CultureInfo.InvariantCulture);
 
                     // 0x10 = WIN32_OWN_PROCESS, 0x20 = WIN32_SHARE_PROCESS
                     if ((typeVal & 0x30) == 0) continue;
 
-                    int startVal = sub.GetValue("Start") is { } s ? Convert.ToInt32(s) : 3;
-                    bool delayed = sub.GetValue("DelayedAutostart") is { } d && Convert.ToInt32(d) == 1;
+                    int startVal = sub.GetValue("Start") is { } s ? Convert.ToInt32(s, CultureInfo.InvariantCulture) : 3;
+                    bool delayed = sub.GetValue("DelayedAutostart") is { } d && Convert.ToInt32(d, CultureInfo.InvariantCulture) == 1;
                     string displayName = sub.GetValue("DisplayName")?.ToString() ?? svcName;
                     string imagePath = sub.GetValue("ImagePath")?.ToString() ?? string.Empty;
                     string objectName = sub.GetValue("ObjectName")?.ToString() ?? string.Empty;

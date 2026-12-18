@@ -229,13 +229,13 @@ public sealed class TransactionalRollbackEngine
         return count;
     }
 
-    private void SyncHkcuMirrorToBaseline(SystemSnapshotManifest baseline, KtmTransactionScope tx)
+    private static void SyncHkcuMirrorToBaseline(SystemSnapshotManifest baseline, KtmTransactionScope tx)
     {
         if (NativeMethods.RegOpenKeyExW(NativeMethods.HKEY_CURRENT_USER, @"Software\TimeMachineNG", 0, NativeMethods.KEY_ALL_ACCESS, out var tmRoot) == 0)
         {
             using (tmRoot)
             {
-                NativeMethods.RegDeleteTreeW(tmRoot, "LabArena");
+                _ = NativeMethods.RegDeleteTreeW(tmRoot, "LabArena");
             }
         }
 

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json.Serialization;
 
 namespace TimeMachineNG.Core.Models;
@@ -14,6 +15,7 @@ public enum SnapshotScopeMode
 public enum RegistryValueType
 {
     None,
+    [SuppressMessage("Naming", "CA1720:Identifier contains type name", Justification = "Matches Win32 REG_SZ naming in serialized .tmng schema.")]
     String,
     ExpandString,
     Binary,

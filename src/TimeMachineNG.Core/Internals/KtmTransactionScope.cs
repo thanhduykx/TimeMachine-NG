@@ -216,9 +216,9 @@ public sealed class KtmTransactionScope : IDisposable
                     using (undoKey)
                     {
                         if (hadPrev && prevData is not null)
-                            NativeMethods.RegSetValueExW(undoKey, valueName, 0, prevType, prevData, prevData.Length);
+                            _ = NativeMethods.RegSetValueExW(undoKey, valueName, 0, prevType, prevData, prevData.Length);
                         else
-                            NativeMethods.RegDeleteValueW(undoKey, valueName);
+                            _ = NativeMethods.RegDeleteValueW(undoKey, valueName);
                     }
                 }
             });

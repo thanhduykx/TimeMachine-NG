@@ -1,4 +1,6 @@
 using System.Buffers.Binary;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 using TimeMachineNG.Core.Models;
@@ -50,7 +52,7 @@ public sealed class LabRegistryArena : IDisposable
             {
                 using var child = CreateSubKey(root, sub);
             }
-            NativeMethods.RegFlushKey(root);
+            _ = NativeMethods.RegFlushKey(root);
         }
     }
 
@@ -95,10 +97,10 @@ public sealed class LabRegistryArena : IDisposable
             using var sub = CreateSubKey(root, relativeSubKey);
             if (sub is not null)
             {
-                NativeMethods.RegSetValueExW(sub, valueName, 0, ToWin32RegType(valueType), rawData, rawData.Length);
-                NativeMethods.RegFlushKey(sub);
+                _ = NativeMethods.RegSetValueExW(sub, valueName, 0, ToWin32RegType(valueType), rawData, rawData.Length);
+                _ = NativeMethods.RegFlushKey(sub);
             }
-            NativeMethods.RegFlushKey(root);
+            _ = NativeMethods.RegFlushKey(root);
 
             if (IsHkcuMirrorWritable)
             {
@@ -116,7 +118,7 @@ public sealed class LabRegistryArena : IDisposable
                 {
                     using (hkcuKey)
                     {
-                        NativeMethods.RegSetValueExW(hkcuKey, valueName, 0, ToWin32RegType(valueType), rawData, rawData.Length);
+                        _ = NativeMethods.RegSetValueExW(hkcuKey, valueName, 0, ToWin32RegType(valueType), rawData, rawData.Length);
                     }
                 }
             }
@@ -145,11 +147,11 @@ public sealed class LabRegistryArena : IDisposable
             {
                 using (sub)
                 {
-                    NativeMethods.RegDeleteValueW(sub, valueName);
-                    NativeMethods.RegFlushKey(sub);
+                    _ = NativeMethods.RegDeleteValueW(sub, valueName);
+                    _ = NativeMethods.RegFlushKey(sub);
                 }
             }
-            NativeMethods.RegFlushKey(root);
+            _ = NativeMethods.RegFlushKey(root);
 
             if (IsHkcuMirrorWritable)
             {
@@ -158,7 +160,7 @@ public sealed class LabRegistryArena : IDisposable
                 {
                     using (hkcuKey)
                     {
-                        NativeMethods.RegDeleteValueW(hkcuKey, valueName);
+                        _ = NativeMethods.RegDeleteValueW(hkcuKey, valueName);
                     }
                 }
             }
@@ -170,8 +172,8 @@ public sealed class LabRegistryArena : IDisposable
         lock (_sync)
         {
             var root = GetOrOpenAppHiveRootLocked();
-            NativeMethods.RegDeleteTreeW(root, relativeSubKey);
-            NativeMethods.RegFlushKey(root);
+            _ = NativeMethods.RegDeleteTreeW(root, relativeSubKey);
+            _ = NativeMethods.RegFlushKey(root);
 
             if (IsHkcuMirrorWritable)
             {
@@ -179,7 +181,7 @@ public sealed class LabRegistryArena : IDisposable
                 {
                     using (hkcuRoot)
                     {
-                        NativeMethods.RegDeleteTreeW(hkcuRoot, relativeSubKey);
+                        _ = NativeMethods.RegDeleteTreeW(hkcuRoot, relativeSubKey);
                     }
                 }
             }
@@ -211,14 +213,14 @@ public sealed class LabRegistryArena : IDisposable
             using (parentKey)
             {
                 uint idx = 0;
+                var nameBuf = new char[256];
                 while (true)
                 {
-                    var nameBuf = new StringBuilder(256);
-                    uint nameLen = (uint)nameBuf.Capacity;
+                    uint nameLen = (uint)nameBuf.Length;
                     int rc = NativeMethods.RegEnumKeyExW(parentKey, idx++, nameBuf, ref nameLen, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
                     if (rc != NativeMethods.ERROR_SUCCESS) break;
 
-                    string childName = nameBuf.ToString();
+                    string childName = new(nameBuf, 0, (int)nameLen);
                     if (NativeMethods.RegOpenKeyExW(parentKey.DangerousGetHandle(), childName, 0, NativeMethods.KEY_READ, out var childKey) == NativeMethods.ERROR_SUCCESS)
                     {
                         using (childKey)
@@ -237,6 +239,7 @@ public sealed class LabRegistryArena : IDisposable
     /// Creates a real Windows Kernel REG_OPTION_VOLATILE registry key in paged pool RAM.
     /// Returns true if the kernel volatile key was created in HKCU, false if HKCU is sandbox-restricted.
     /// </summary>
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Part of LabRegistryArena instance API.")]
     public bool TryCreateVolatileCanary(string sessionId)
     {
         int rc = NativeMethods.RegCreateKeyExW(
@@ -262,6 +265,7 @@ public sealed class LabRegistryArena : IDisposable
         }
     }
 
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Part of LabRegistryArena instance API.")]
     public bool TryCheckVolatileCanaryExists(string expectedSessionId)
     {
         int rc = NativeMethods.RegOpenKeyExW(
@@ -285,13 +289,14 @@ public sealed class LabRegistryArena : IDisposable
         }
     }
 
+    [SuppressMessage("Performance", "CA1822:Mark members as static", Justification = "Part of LabRegistryArena instance API.")]
     public void DeleteVolatileCanary()
     {
         if (NativeMethods.RegOpenKeyExW(NativeMethods.HKEY_CURRENT_USER, @"Software\TimeMachineNG", 0, NativeMethods.KEY_ALL_ACCESS, out var parent) == NativeMethods.ERROR_SUCCESS)
         {
             using (parent)
             {
-                NativeMethods.RegDeleteTreeW(parent, "VolatileFreezeCanary");
+                _ = NativeMethods.RegDeleteTreeW(parent, "VolatileFreezeCanary");
             }
         }
     }
@@ -337,7 +342,7 @@ public sealed class LabRegistryArena : IDisposable
     {
         if (_appHiveHandle is not null && !_appHiveHandle.IsInvalid && !_appHiveHandle.IsClosed)
         {
-            NativeMethods.RegFlushKey(_appHiveHandle);
+            _ = NativeMethods.RegFlushKey(_appHiveHandle);
             _appHiveHandle.Dispose();
         }
         _appHiveHandle = null;
@@ -381,14 +386,14 @@ public sealed class LabRegistryArena : IDisposable
         }
 
         uint idx = 0;
+        var nameBuf = new char[256];
         while (true)
         {
-            var nameBuf = new StringBuilder(256);
-            uint nameLen = (uint)nameBuf.Capacity;
+            uint nameLen = (uint)nameBuf.Length;
             int rc = NativeMethods.RegEnumKeyExW(key, idx++, nameBuf, ref nameLen, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
             if (rc != NativeMethods.ERROR_SUCCESS) break;
 
-            string subName = nameBuf.ToString();
+            string subName = new(nameBuf, 0, (int)nameLen);
             string nextPath = string.IsNullOrEmpty(currentPath) ? subName : $"{currentPath}\\{subName}";
             if (NativeMethods.RegOpenKeyExW(key.DangerousGetHandle(), subName, 0, NativeMethods.KEY_READ, out var subHandle) == NativeMethods.ERROR_SUCCESS)
             {
@@ -404,10 +409,10 @@ public sealed class LabRegistryArena : IDisposable
     {
         var dict = new Dictionary<string, (RegistryValueType, byte[], string)>(StringComparer.OrdinalIgnoreCase);
         uint idx = 0;
+        var valName = new char[512];
         while (true)
         {
-            var valName = new StringBuilder(512);
-            uint valNameLen = (uint)valName.Capacity;
+            uint valNameLen = (uint)valName.Length;
             uint dataSize = 0;
             int rc = NativeMethods.RegEnumValueW(key, idx, valName, ref valNameLen, IntPtr.Zero, out uint regType, null, ref dataSize);
             if (rc == NativeMethods.ERROR_NO_MORE_ITEMS) break;
@@ -417,7 +422,7 @@ public sealed class LabRegistryArena : IDisposable
                 continue;
             }
 
-            valNameLen = (uint)valName.Capacity;
+            valNameLen = (uint)valName.Length;
             byte[] data = new byte[dataSize];
             rc = NativeMethods.RegEnumValueW(key, idx, valName, ref valNameLen, IntPtr.Zero, out regType, data, ref dataSize);
             idx++;
@@ -428,7 +433,7 @@ public sealed class LabRegistryArena : IDisposable
                 Array.Resize(ref data, (int)dataSize);
             }
 
-            string effectiveName = valNameLen == 0 ? "(Default)" : valName.ToString();
+            string effectiveName = valNameLen == 0 ? "(Default)" : new string(valName, 0, (int)valNameLen);
             var kind = FromWin32RegType(regType);
             dict[effectiveName] = (kind, data, FormatDisplayValue(kind, data));
         }
@@ -463,8 +468,8 @@ public sealed class LabRegistryArena : IDisposable
         return kind switch
         {
             RegistryValueType.String or RegistryValueType.ExpandString => Encoding.Unicode.GetString(data).TrimEnd('\0'),
-            RegistryValueType.DWord when data.Length >= 4 => BinaryPrimitives.ReadInt32LittleEndian(data).ToString(),
-            RegistryValueType.QWord when data.Length >= 8 => BinaryPrimitives.ReadInt64LittleEndian(data).ToString(),
+            RegistryValueType.DWord when data.Length >= 4 => BinaryPrimitives.ReadInt32LittleEndian(data).ToString(CultureInfo.InvariantCulture),
+            RegistryValueType.QWord when data.Length >= 8 => BinaryPrimitives.ReadInt64LittleEndian(data).ToString(CultureInfo.InvariantCulture),
             RegistryValueType.MultiString => string.Join(" | ", Encoding.Unicode.GetString(data).Split('\0', StringSplitOptions.RemoveEmptyEntries)),
             _ => Convert.ToHexString(data)
         };
@@ -503,7 +508,7 @@ public sealed class LabRegistryArena : IDisposable
                 k.Dispose();
                 if (NativeMethods.RegOpenKeyExW(NativeMethods.HKEY_CURRENT_USER, @"Software\TimeMachineNG", 0, NativeMethods.KEY_ALL_ACCESS, out var parent) == 0)
                 {
-                    using (parent) NativeMethods.RegDeleteTreeW(parent, "_Probe");
+                    using (parent) _ = NativeMethods.RegDeleteTreeW(parent, "_Probe");
                 }
                 return true;
             }

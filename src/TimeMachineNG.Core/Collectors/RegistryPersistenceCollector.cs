@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Globalization;
 using System.Text;
 using Microsoft.Win32;
 using TimeMachineNG.Core.Internals;
@@ -151,17 +152,17 @@ public static class RegistryPersistenceCollector
             }
             case RegistryValueKind.DWord:
             {
-                int v = Convert.ToInt32(value);
+                int v = Convert.ToInt32(value, CultureInfo.InvariantCulture);
                 var b = new byte[4];
                 BinaryPrimitives.WriteInt32LittleEndian(b, v);
-                return (RegistryValueType.DWord, b, v.ToString());
+                return (RegistryValueType.DWord, b, v.ToString(CultureInfo.InvariantCulture));
             }
             case RegistryValueKind.QWord:
             {
-                long v = Convert.ToInt64(value);
+                long v = Convert.ToInt64(value, CultureInfo.InvariantCulture);
                 var b = new byte[8];
                 BinaryPrimitives.WriteInt64LittleEndian(b, v);
-                return (RegistryValueType.QWord, b, v.ToString());
+                return (RegistryValueType.QWord, b, v.ToString(CultureInfo.InvariantCulture));
             }
             case RegistryValueKind.MultiString when value is string[] arr:
             {

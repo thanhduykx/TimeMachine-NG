@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Globalization;
 using System.Text;
 using TimeMachineNG.Core.Models;
 
@@ -155,11 +156,11 @@ public static class HiveBinaryInspector
         var sb = new StringBuilder();
         for (int i = 0; i < bytes.Length; i += 16)
         {
-            sb.Append($"{i:X4}: ");
+            sb.Append(CultureInfo.InvariantCulture, $"{i:X4}: ");
             int lineLen = Math.Min(16, bytes.Length - i);
             for (int j = 0; j < 16; j++)
             {
-                sb.Append(j < lineLen ? $"{bytes[i + j]:X2} " : "   ");
+                sb.Append(j < lineLen ? string.Create(CultureInfo.InvariantCulture, $"{bytes[i + j]:X2} ") : "   ");
             }
             sb.Append(" | ");
             for (int j = 0; j < lineLen; j++)

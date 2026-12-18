@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Microsoft.Win32;
 using TimeMachineNG.Core.Internals;
@@ -108,7 +109,7 @@ public static class HostsAndNetworkCollector
             using var inet = hkcu.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Internet Settings", writable: false);
             if (inet is null) return (false, string.Empty, string.Empty);
 
-            bool enabled = inet.GetValue("ProxyEnable") is { } pe && Convert.ToInt32(pe) == 1;
+            bool enabled = inet.GetValue("ProxyEnable") is { } pe && Convert.ToInt32(pe, CultureInfo.InvariantCulture) == 1;
             string server = inet.GetValue("ProxyServer")?.ToString() ?? string.Empty;
             string pac = inet.GetValue("AutoConfigURL")?.ToString() ?? string.Empty;
             return (enabled, server, pac);

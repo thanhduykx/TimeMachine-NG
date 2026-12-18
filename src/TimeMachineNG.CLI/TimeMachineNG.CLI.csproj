@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>tmng</AssemblyName>
+    <RootNamespace>TimeMachineNG.CLI</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TimeMachineNG.Core\TimeMachineNG.Core.csproj" />
+  </ItemGroup>
+</Project>

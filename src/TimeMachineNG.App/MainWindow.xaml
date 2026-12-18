@@ -1,0 +1,297 @@
+<Window x:Class="TimeMachineNG.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TimeMachine-NG — &quot;Cô Hoàn Nguyên&quot; Của Windows"
+        Height="860" Width="1320"
+        MinHeight="700" MinWidth="1050"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0F19" Foreground="#F8FAFC"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+
+        <!-- HERO HEADER -->
+        <Border Grid.Row="0" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="⏳ TimeMachine-NG" FontSize="22" FontWeight="Bold" Foreground="#F8FAFC"/>
+                        <Border Background="#1E293B" CornerRadius="5" Padding="8,3" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="&quot;Cô Hoàn Nguyên&quot; của Windows" FontSize="12" Foreground="#38BDF8" FontWeight="SemiBold"/>
+                        </Border>
+                        <Border Background="{Binding StatusBannerColor}" CornerRadius="5" Padding="10,4" Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StatusBadgeText}" FontSize="12" FontWeight="Bold" Foreground="#0B0F19"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="{Binding PrivilegeBannerText}" FontSize="11.5" Foreground="#94A3B8" Margin="0,6,0,0"/>
+                    <TextBlock Text="{Binding FreezeStatusText}" FontSize="12" Foreground="#22D3EE" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="📸 Chụp Snapshot Signed (.tmng)" Command="{Binding TakeSnapshotCommand}" Background="#1D4ED8" BorderBrush="#3B82F6" Margin="0,0,8,0"/>
+                    <Button Content="⚡ HOÀN NGUYÊN 1-CLICK (KTM)" Command="{Binding OneClickRollbackCommand}" Background="#059669" BorderBrush="#10B981" FontSize="13" Padding="16,9" Margin="0,0,8,0"/>
+                    <Button Content="🔍 Quét So Sánh" Command="{Binding ScanDiffCommand}" Background="#334155" BorderBrush="#475569"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN 5 TABS -->
+        <TabControl Grid.Row="1" Background="#0F172A" BorderBrush="#1F2937" BorderThickness="1" Padding="12">
+
+            <!-- TAB 1: DASHBOARD & MALWARE LAB -->
+            <TabItem Header="🏠 Tổng Quan &amp; Demo Malware">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- 6 COLLECTOR METRIC CARDS -->
+                        <UniformGrid Columns="6" Margin="0,0,0,14">
+                            <Border Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Registry Hot-Zones" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock Text="{Binding RegistryCount}" FontSize="24" FontWeight="Bold" Foreground="#38BDF8" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Kernel Drivers (.sys)" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock Text="{Binding DriversCount}" FontSize="24" FontWeight="Bold" Foreground="#A78BFA" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Windows Services" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock Text="{Binding ServicesCount}" FontSize="24" FontWeight="Bold" Foreground="#34D399" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Apps &amp; Startup" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock Text="{Binding AppsCount}" FontSize="24" FontWeight="Bold" Foreground="#FBBF24" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Hosts Rules" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock Text="{Binding HostsCount}" FontSize="24" FontWeight="Bold" Foreground="#F472B6" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12">
+                                <StackPanel>
+                                    <TextBlock Text="Scheduled Tasks" FontSize="11" Foreground="#94A3B8"/>
+                                    <TextBlock Text="{Binding TasksCount}" FontSize="24" FontWeight="Bold" Foreground="#60A5FA" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- MALWARE LAB ARENA -->
+                        <Border Background="#1E1B2E" BorderBrush="#7F1D1D" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="☣️ PHÒNG THỬ NGHIỆM MALWARE 1-CLICK (SAFE MALWARE LAB ARENA)" FontSize="15" FontWeight="Bold" Foreground="#FCA5A5"/>
+                                <TextBlock Text="Thả virus/ransomware giả lập an toàn (ghi thật vào NTFS Arena &amp; Windows Kernel LabHive.hiv + chạy tiến trình ngầm), sau đó bấm ⚡ HOÀN NGUYÊN 1-CLICK để thấy máy sạch 0 dấu vết!"
+                                           FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                                <WrapPanel>
+                                    <Button Content="1️⃣ Trojan Dropper &amp; Run Key" Command="{Binding InfectDropperCommand}" Background="#7F1D1D" BorderBrush="#EF4444" Margin="0,0,8,8"/>
+                                    <Button Content="2️⃣ Hosts &amp; Proxy Hijack" Command="{Binding InfectHijackCommand}" Background="#7F1D1D" BorderBrush="#EF4444" Margin="0,0,8,8"/>
+                                    <Button Content="3️⃣ UAC + IFEO + Rootkit Driver" Command="{Binding InfectStealthCommand}" Background="#7F1D1D" BorderBrush="#EF4444" Margin="0,0,8,8"/>
+                                    <Button Content="4️⃣ Mini Ransomware (.locked_demo)" Command="{Binding InfectRansomCommand}" Background="#7F1D1D" BorderBrush="#EF4444" Margin="0,0,8,8"/>
+                                    <Button Content="💀 THẢ COMBO MALWARE 4 TẦNG" Command="{Binding InfectComboCommand}" Background="#DC2626" BorderBrush="#FCA5A5" FontWeight="Bold" Margin="0,0,8,8"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ARENA DOCUMENTS PREVIEW -->
+                        <Border Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="14">
+                            <StackPanel>
+                                <TextBlock Text="📄 Tài Liệu Trong Arena (Mục Tiêu Của Ransomware Demo)" FontSize="14" FontWeight="Bold" Foreground="#E2E8F0" Margin="0,0,0,8"/>
+                                <DataGrid ItemsSource="{Binding ArenaFiles}" AutoGenerateColumns="False" IsReadOnly="True"
+                                          Background="#0B0F19" Foreground="#F8FAFC" RowBackground="#111827" AlternatingRowBackground="#161E2E"
+                                          GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1F2937" BorderThickness="0" HeadersVisibility="Column" MaxHeight="220">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Tên File" Binding="{Binding FileName}" Width="240"/>
+                                        <DataGridTextColumn Header="Trạng Thái" Binding="{Binding StatusBadge}" Width="190"/>
+                                        <DataGridTextColumn Header="Nội Dung Xem Trước" Binding="{Binding PreviewText}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: FORENSIC DIFF & MITRE ATT&CK -->
+            <TabItem Header="🔬 Pháp Y &amp; MITRE ATT&amp;CK">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="#111827" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                        <TextBlock Text="{Binding DiffSummaryText}" FontSize="13.5" FontWeight="Bold" Foreground="#FBBF24"/>
+                    </Border>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding DiffItems}" AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="#0B0F19" Foreground="#F8FAFC" RowBackground="#111827" AlternatingRowBackground="#161E2E"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1F2937" BorderThickness="0" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Mức Độ" Binding="{Binding RiskLevel}" Width="85"/>
+                            <DataGridTextColumn Header="MITRE ID" Binding="{Binding MitreTechniqueId}" Width="90"/>
+                            <DataGridTextColumn Header="Loại" Binding="{Binding ChangeType}" Width="80"/>
+                            <DataGridTextColumn Header="Phân Hệ" Binding="{Binding Category}" Width="165"/>
+                            <DataGridTextColumn Header="Key / Đường Dẫn" Binding="{Binding KeyOrPath}" Width="290"/>
+                            <DataGridTextColumn Header="Trước -> Sau" Binding="{Binding AfterSummary}" Width="240"/>
+                            <DataGridTextColumn Header="Giải Thích Pháp Y" Binding="{Binding ThreatExplanationVi}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: DEEP FREEZE MINI -->
+            <TabItem Header="🧊 Chế Độ Thí Nghiệm (Deep Freeze)">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="#0E293B" BorderBrush="#06B6D4" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="🧊 CHẾ ĐỘ THÍ NGHIỆM — DEEP FREEZE MINI CHO WINDOWS" FontSize="15" FontWeight="Bold" Foreground="#22D3EE"/>
+                            <TextBlock Text="Dùng REG_OPTION_VOLATILE (Kernel RAM Canary) + Exclusive FILE_SHARE_READ Kernel Handles + FileSystemWatcher/RegNotifyChangeKeyValue. Cài gì xong bấm [Simulate Restart] là sạch như chưa từng cài!"
+                                       FontSize="12" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                            <WrapPanel>
+                                <Button Content="🧊 Bật CoW Session Freeze" Command="{Binding EnableFreezeCoWCommand}" Background="#0891B2" BorderBrush="#22D3EE" Margin="0,0,8,6"/>
+                                <Button Content="🔒 Bật Strict Active Write-Lock" Command="{Binding EnableFreezeWriteLockCommand}" Background="#0E7490" BorderBrush="#22D3EE" Margin="0,0,8,6"/>
+                                <Button Content="🧪 Thử Ghi Trộm Khi Đang Khóa" Command="{Binding TestWriteBlockCommand}" Background="#334155" Margin="0,0,8,6"/>
+                                <Button Content="🔄 Mô Phỏng Restart (Xóa Sạch)" Command="{Binding SimulateRebootWipeCommand}" Background="#059669" BorderBrush="#10B981" Margin="0,0,8,6"/>
+                                <Button Content="🔥 Rã Đông (Unfreeze)" Command="{Binding DisableFreezeCommand}" Background="#991B1B" Margin="0,0,8,6"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding FreezeJournal}" AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="#0B0F19" Foreground="#F8FAFC" RowBackground="#111827" AlternatingRowBackground="#161E2E"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1F2937" BorderThickness="0" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Thời Gian (UTC)" Binding="{Binding TimestampUtc}" Width="180"/>
+                            <DataGridTextColumn Header="Nguồn" Binding="{Binding Source}" Width="160"/>
+                            <DataGridTextColumn Header="Hành Động" Binding="{Binding Action}" Width="180"/>
+                            <DataGridTextColumn Header="Blocked?" Binding="{Binding Blocked}" Width="85"/>
+                            <DataGridTextColumn Header="Đối Tượng" Binding="{Binding TargetPath}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 4: SIGNED SNAPSHOT VAULT -->
+            <TabItem Header="🔐 Kho Snapshot Signed (.tmng)">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="✅ Kiểm Tra Chữ Ký ECDSA &amp; Merkle" Command="{Binding VerifySelectedSnapshotCommand}" Background="#059669" Margin="0,0,8,0"/>
+                        <Button Content="🔨 Giả Lập Hacker Sửa 1 Byte (Tamper Test)" Command="{Binding TamperTestSelectedCommand}" Background="#B45309" Margin="0,0,8,0"/>
+                        <Button Content="⚡ Hoàn Nguyên Về Bản Đã Chọn" Command="{Binding OneClickRollbackCommand}" Background="#1D4ED8"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Snapshots}" SelectedItem="{Binding SelectedSnapshot}" AutoGenerateColumns="False" IsReadOnly="True"
+                              Background="#0B0F19" Foreground="#F8FAFC" RowBackground="#111827" AlternatingRowBackground="#161E2E"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1F2937" BorderThickness="0" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tên File (.tmng)" Binding="{Binding FileName}" Width="240"/>
+                            <DataGridTextColumn Header="Nhãn" Binding="{Binding Label}" Width="220"/>
+                            <DataGridTextColumn Header="Thời Gian Tạo" Binding="{Binding CreatedLocal}" Width="160"/>
+                            <DataGridTextColumn Header="Merkle Root SHA-256" Binding="{Binding MerkleShort}" Width="160"/>
+                            <DataGridTextColumn Header="Kích Thước" Binding="{Binding SizeText}" Width="90"/>
+                            <DataGridTextColumn Header="Thống Kê" Binding="{Binding SummaryText}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 5: WINDOWS INTERNALS LAB -->
+            <TabItem Header="🧠 Windows Internals Lab (regf / KTM / VSS)">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: regf / hbin Inspector -->
+                    <Border Grid.Column="0" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,10,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Text="📦 Binary Registry Hive (regf / hbin) Inspector" FontSize="14" FontWeight="Bold" Foreground="#A78BFA" VerticalAlignment="Center"/>
+                                <Button Content="🔍 Phân Tích LabHive.hiv" Command="{Binding InspectHiveCommand}" Margin="12,0,0,0" Background="#5B21B6"/>
+                            </StackPanel>
+                            <TextBox Grid.Row="1" Text="{Binding HiveInspectorReport, Mode=OneWay}" IsReadOnly="True"
+                                     FontFamily="Consolas" FontSize="11.5" Background="#0B0F19" Foreground="#E2E8F0"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" BorderThickness="0" Padding="8"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Right: KTM Playground + VSS -->
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="⚛️ KTM Kernel Transaction Playground (ktmw32.dll)" FontSize="14" FontWeight="Bold" Foreground="#34D399"/>
+                                <TextBlock Text="{Binding KtmPlaygroundStatus}" FontSize="12" Foreground="#FDE68A" TextWrapping="Wrap" Margin="0,6,0,8"/>
+                                <WrapPanel>
+                                    <Button Content="1️⃣ CreateTransaction" Command="{Binding KtmBeginCommand}" Background="#1D4ED8" Margin="0,0,6,6"/>
+                                    <Button Content="2️⃣ Ghi Thử Trong Tx" Command="{Binding KtmWriteTestCommand}" Background="#0369A1" Margin="0,0,6,6"/>
+                                    <Button Content="3️⃣ RollbackTransaction" Command="{Binding KtmRollbackCommand}" Background="#B91C1C" Margin="0,0,6,6"/>
+                                    <Button Content="3️⃣ CommitTransaction" Command="{Binding KtmCommitCommand}" Background="#059669" Margin="0,0,6,6"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text="💿 VSS Shadow Copies &amp; Token Privileges" FontSize="14" FontWeight="Bold" Foreground="#38BDF8" VerticalAlignment="Center"/>
+                                    <Button Content="🔄 Làm Mới VSS" Command="{Binding RefreshVssCommand}" Margin="12,0,0,0"/>
+                                </StackPanel>
+                                <TextBox Grid.Row="1" Text="{Binding VssReportText, Mode=OneWay}" IsReadOnly="True"
+                                         FontFamily="Consolas" FontSize="11.5" Background="#0B0F19" Foreground="#CBD5E1"
+                                         VerticalScrollBarVisibility="Auto" BorderThickness="0" Padding="8"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- BOTTOM LIVE ACTIVITY LOG -->
+        <Border Grid.Row="2" Background="#111827" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,10,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="📜 Nhật Ký Hoạt Động Thời Gian Thực (KTM / ECDSA / Forensic / Deep Freeze)" FontSize="12" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                <TextBox Grid.Row="1" Text="{Binding ActivityLog, Mode=OneWay}" IsReadOnly="True"
+                         FontFamily="Consolas" FontSize="11.5" Background="#0B0F19" Foreground="#A7F3D0"
+                         VerticalScrollBarVisibility="Auto" BorderThickness="0" Padding="6"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

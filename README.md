@@ -53,3 +53,11 @@ TimeMachine-NG là công cụ **System Snapshot, 1-Click Transactional Rollback 
 - **Container `.tmng` Signed**:
   - Cấu trúc: `Magic ("TMNG\x01\x00\x00\x00") | HeaderLen + UTF-8 Header | PayloadLen + GZip(Manifest JSON) | SignatureLen + ECDSA P-256 SHA-256`.
   - Khóa ký ECDSA P-256 được bảo vệ bằng Windows DPAPI (`crypt32!CryptProtectData`) và kiểm tra đối chiếu với cả `SignerPublicCert` lẫn `TrustRoot` cục bộ + **SHA-256 Merkle Tree**.
+
+
+<!-- thanhduykx-authorship -->
+## Authorship & Copyright
+
+**Thanh Duy-Steve Author** · [@thanhduykx](https://github.com/thanhduykx)
+
+Attribution and copyright information for original contributions is available in [AUTHORSHIP.md](AUTHORSHIP.md).

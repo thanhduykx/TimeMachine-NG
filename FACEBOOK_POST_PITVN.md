@@ -1,37 +1,29 @@
-Mình vừa build xong một project nhỏ khá vui bằng .NET 10 + Win32 Kernel Internals: **TimeMachine-NG — "Cô Hoàn Nguyên" của Windows (bản chơi được)** 🛡️🧊
+Anh em dùng Windows chắc ai cũng từng có lúc muốn cài thử một tool lạ trên mạng, mà cứ sợ lỡ bấm nhầm file "bẩn" xong máy mọc đầy quảng cáo, chạy ngầm ì ạch, gỡ kiểu gì cũng không sạch nổi 😅
 
-Ý tưởng ban đầu rất đơn giản: trước khi test tool lạ hay "nghịch dại" trên Windows, có một nút bấm để:
-1. Chụp toàn bộ trạng thái hệ thống trọng yếu vào 1 file **signed** (`.tmng`).
-2. Vào **Chế độ Thí Nghiệm (Deep Freeze mini)** — nghịch xong reset là sạch.
-3. Hoặc bấm **1-Click Hoàn Nguyên** sau khi dính malware giả lập → máy sạch bóng như chưa từng cài gì.
+Cuối tuần rảnh mình vừa làm một app nhỏ khá vui tên là **TimeMachine-NG — "Cô Hoàn Nguyên" của Windows (bản chơi được)** 🛡️🧊
 
----
+Mấy cái hay ho nhất để bấm nghịch thử:
 
-### ⚙️ Bên dưới có gì để vọc Windows Internals?
-Project viết thuần **`.NET 10.0-windows`**, **0 thư viện NuGet bên ngoài**, gọi thẳng Win32 API (`ktmw32.dll`, `advapi32.dll`, `kernel32.dll`, `crypt32.dll`):
+📸 **1. Lưu lại khoảnh khắc máy đang sạch**
+Trước khi cài phần mềm lạ, bấm 1 nút để chụp lại toàn bộ trạng thái khỏe mạnh của máy vào một file có khóa bảo vệ (virus muốn lén sửa file backup này cũng chịu chết).
 
-- **Snapshot toàn diện 6 phân hệ & Ký số ECDSA P-256 (`.tmng`)**:
-  - Thu thập Registry Persistence (`Run`, `RunOnce`, `Winlogon`, `IFEO`, `Session Manager`, `ms-settings` UAC Bypass...), Drivers (`.sys`), Windows Services, Installed Apps & Startup, `hosts` & Proxy, Scheduled Tasks.
-  - Đóng gói GZip + **SHA-256 Merkle Tree** + chữ ký số **ECDSA NIST P-256** (private key bọc qua Windows DPAPI `CryptProtectData`). Sửa 1 byte hay tráo cert là bị chặn ngay.
-- **1-Click Rollback bằng Kernel Transaction Manager (`ktmw32.dll`)**:
-  - Dùng `CreateTransaction`, `CommitTransaction`, `RollbackTransaction` (TxR / TxF + compensating-undo) để hoàn nguyên Registry Hive và file trong Arena, kết liễu tiến trình implant đang chạy, và kiểm toán lại `0 diff`.
-- **Phòng Lab Malware An Toàn & Forensic Diff (MITRE ATT&CK)**:
-  - Có sẵn 4 kịch bản giả lập an toàn trên NTFS Arena + NT Kernel AppKey Hive (`LabHive.hiv`): Dropper Autorun (`T1547.001`), Browser/Hosts Hijack (`T1565.001`), Stealth Persistence/Rootkit (`T1548.002`, `T1546.012`, `T1014`...), và Mini Ransomware (`T1486` mã hóa `.locked_demo`).
-  - So sánh diff ra **Threat Score (0–100)** + ánh xạ từng artifact sang kỹ thuật **MITRE ATT&CK**.
-- **Chế độ Thí Nghiệm (Mini Deep Freeze)**:
-  - **CoW Session Freeze**: Tạo key `REG_OPTION_VOLATILE` (chỉ sống trên RAM kernel, reboot là tự mất) + `FileSystemWatcher` / `RegNotifyChangeKeyValue` ghi journal.
-  - **Strict Active Write-Lock**: Giữ kernel handle đọc độc quyền (`FILE_SHARE_READ`) + `ReadOnly` để OS chặn ghi ở tầng I/O Manager.
-- **Internals Lab**: Đọc trực tiếp binary **Registry Hive (`regf` / `hbin` / `nk` root cell / XOR-32 Header Checksum)**, thử nghiệm `ktmw32` transaction trực tiếp, kiểm tra `SeBackupPrivilege` / `uwfmgr` / `vssadmin`.
+💀 **2. Có sẵn "Phòng Thử Virus An Toàn" ngay trong app**
+Muốn test độ lợi hại mà không cần liều tải mã độc thật: trong app có sẵn nút bấm thả thử combo "phá máy" an toàn — từ gài chạy ngầm, đổi cài đặt mạng cho tới giả lập Ransomware khóa sạch tài liệu mẫu nhìn đỏ lòm khá kịch tính.
+
+⚡ **3. Cài bẩn xong → Bấm đúng 1 nút là sạch bóng**
+Sau khi máy bị quậy tưng bừng, chỉ cần bấm **"Hoàn Nguyên 1-Click"** → vài giây sau mọi thứ lén cài vào bị quét sạch không còn dấu vết, tài liệu bị khóa hồi sinh nguyên vẹn như chưa từng có chuyện gì xảy ra.
+
+🧊 **4. Chế độ "Đóng Băng Mini" (kiểu Deep Freeze bỏ túi)**
+Bật chế độ thí nghiệm lên rồi muốn cài gì, nghịch gì cũng được — xả phiên / khởi động lại là bay sạch về như cũ. Hoặc bật khóa cứng để chặn không cho bất kỳ thứ gì đụng vào file quan trọng ngay từ đầu.
+
+🔍 **5. Bắt quả tang phần mềm lạ vừa lén sửa gì**
+App tự đối chiếu Trước ↔ Sau và giải thích bằng tiếng Việt dễ hiểu xem phần mềm vừa cài đã lén chui vào đâu trong máy.
 
 ---
 
-### 🚀 Chạy thử
-- Repo GitHub: https://github.com/thanhduykx/TimeMachine-NG
-- Mở GUI (WPF): chạy `run-gui.bat`
-- Chạy Demo CLI 1-Click: chạy `run-demo.bat`
-- Chạy bộ test tự động (12/12):
-  `dotnet run --project tests\TimeMachineNG.Tests\TimeMachineNG.Tests.csproj -c Release`
+Toàn bộ mã nguồn mở, bộ chạy thử 1-click và phần giải thích chi tiết cơ chế bên dưới của Windows mình để hết ở trên GitHub cho anh em nào thích mở ra xem sâu hơn nhé:
+👉 https://github.com/thanhduykx/TimeMachine-NG
 
-Anh em nào thích vọc Windows Internals (KTM, `regf`/`hbin`, DPAPI, Deep Freeze) hoặc muốn góp ý thêm tính năng (ví dụ filter driver / VSS integration sâu hơn) thì vào xem thử và cho mình xin feedback nhé! 🙌
+Anh em tải về bấm thử nút "Thả Combo" rồi "Hoàn Nguyên 1-Click" xem có đã tay không, có ý tưởng gì vui cứ góp ý thêm cho mình nhé! 🙌
 
-#TimeMachineNG #WindowsInternals #DotNet10 #CyberSecurity #MalwareLab #PITVN
+#PITVN #TimeMachineNG #Windows #OpenSource
